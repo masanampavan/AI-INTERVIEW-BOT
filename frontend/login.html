@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card">
+<h2>Login</h2>
+
+<form id="loginForm" onsubmit="return false;">
+
+  <!-- Email -->
+  <div class="input-group">
+    <input type="email" id="email" placeholder="Email" required>
+  </div>
+
+  <!-- Password -->
+  <div class="input-group password-box">
+    <input type="password" id="password" placeholder="Password" required>
+    <span class="eye" onclick="togglePassword()">👁</span>
+  </div>
+
+  <!-- Button -->
+  <button type="button" onclick="login()" class="btn">
+    Login
+  </button>
+
+</form>
+
+<p>New user? <a href="register.html">Register</a></p>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
