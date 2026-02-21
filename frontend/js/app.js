@@ -40,14 +40,34 @@ async function register(){
 
   const data = await res.json();
 
-  alert(data.msg);
+  // Create popup
+  const popup = document.createElement("div");
+  popup.innerText = data.msg;
 
-  if(res.ok){
-    location.href = "login.html";
-  }
+  popup.style.position = "fixed";
+  popup.style.center = "20px";
+  popup.style.bottom = "180px";
+  popup.style.background = "#333";
+  popup.style.color = "#fff";
+  popup.style.padding = "12px 20px";
+  popup.style.borderRadius = "5px";
+  popup.style.zIndex = "9999";
+  popup.style.fontSize = "14px";
+
+  document.body.appendChild(popup);
+
+  // Remove popup after 1 sec
+  setTimeout(() => {
+    popup.remove();
+
+    // Redirect if success
+    if(res.ok){
+      window.location.href = "login.html";
+    }
+
+  }, 1000);
+
 }
-
-
 // ================= LOGIN =================
 
 async function login() {
@@ -168,8 +188,6 @@ async function login(){
     localStorage.setItem("login","yes");
     localStorage.setItem("user",email);
 
-    alert("Login Success");
-
     window.location.href = "dashboard.html";
 
   }catch(err){
@@ -207,7 +225,7 @@ function uploadResume(){
     return;
   }
 
-  alert("Resume Uploaded Successfully ✅");
+  
 
   // Save upload status
   localStorage.setItem("resume","yes");
@@ -408,7 +426,7 @@ function finishInterview(){
     </div>
 
     <p>Status:
-      ${score >= 60 ? "Excellent 🎉" : "Needs Practice 💪"}
+      ${score >= 85 ? "Excellent 🎉" : score >= 65 ? "Average 🙂" : "Need Practice 💪"}
     </p>
 
     <button class="btn" onclick="location.href='dashboard.html'">
