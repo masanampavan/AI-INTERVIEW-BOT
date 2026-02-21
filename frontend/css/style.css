@@ -33,6 +33,21 @@ body {
   justify-content: center;
   align-items: center;
 }
+/* Login Message */
+
+.login-msg{
+  margin-top: 15px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  display: none;
+}
+
+
+
+  .login-msg.error{
+    color: #ff5252;
+}
 
 /* =====================
    CARD
@@ -244,4 +259,88 @@ p {
 
 .btn-group .btn{
   width:100%;
+}
+/* =====================
+   INTERVIEW PAGE
+===================== */
+
+
+/* =====================
+   INTERVIEW PAGE PRO+
+===================== */
+
+.interview-card {
+  width: 92%;
+  max-width: 850px;
+  min-height: 600px;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+#camera {
+  width: 260px;
+  height: 200px;
+  border-radius: 15px;
+  border: 2px solid #4fc3f7;
+  margin: auto;
+  background: black;
+  box-shadow: 0 0 20px rgba(79,195,247,0.5);
+  transform: scaleX(-1); /* FIX MIRROR */
+}
+
+/* Question Box */
+.question-box {
+  background: rgba(79,195,247,0.15);
+  padding: 30px;
+  border-radius: 18px;
+  font-size: 22px;
+  min-height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Answer Box */
+#answerBox {
+  width: 100%;
+  min-height: 100px;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  outline: none;
+  border: none;
+  resize: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+}
+
+#answerBox::placeholder {
+  color: #aaa;
+}
+
+/* Result */
+.result-box {
+  font-size: 26px;
+  font-weight: 600;
+  color: #4fc3f7;
+}
+.answer-box{
+  position: relative;
+  width: 100%;
+}
+
+#answerBox{
+  width: 100%;
+  padding-right: 45px;
+}
+
+.mic-btn{
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
 }

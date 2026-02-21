@@ -50,24 +50,27 @@ async function register(){
 
 // ================= LOGIN =================
 
-async function login(){
-
+async function login() {
   let email = document.getElementById("email").value.toLowerCase();
-  let pass  = document.getElementById("password").value;
+  let pass = document.getElementById("password").value;
+  const msgBox = document.getElementById("loginMsg");
 
-  if(email === "" || pass === ""){
-    alert("Fill all fields");
+  // Reset message box state
+  msgBox.style.display = "none";
+  msgBox.className = "login-msg";
+
+  if (email === "" || pass === "") {
+    showMsg("Fill all fields", "error");
     return;
   }
 
-  try{
-
-    const res = await fetch(API + "/api/login",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
+  try {
+    const res = await fetch(API + "/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
       },
-      body:JSON.stringify({
+      body: JSON.stringify({
         email: email,
         password: pass
       })
@@ -75,28 +78,42 @@ async function login(){
 
     const data = await res.json();
 
-    if(!res.ok){
-      alert(data.msg);
+    if (!res.ok) {
+      showMsg(data.msg || "Login failed", "error");
       return;
     }
 
-    localStorage.setItem("login","yes");
-    localStorage.setItem("user",email);
+    // Save session data
+    localStorage.setItem("login", "yes");
+    localStorage.setItem("user", email);
 
-    alert("Login Success");
+    // 1. Show Success Message
+    
 
-    window.location.href = "dashboard.html";
-
-  }catch(err){
-
-    alert("Server not running");
-    console.log(err);
-
+  } catch (err) {
+    showMsg("Server not running", "error");
+    console.error("Login Error:", err);
   }
-
 }
 
 
+// ===============================
+// SHOW MESSAGE FUNCTION
+// ===============================
+
+function showMsg(text, type){
+
+  const msgBox = document.getElementById("loginMsg");
+
+  msgBox.innerText = text;
+  msgBox.classList.add(type);
+  msgBox.style.display = "block";
+
+  // Hide after 2 seconds
+  setTimeout(()=>{
+    msgBox.style.display = "none";
+  },2000);
+}
 // ================= TOGGLE PASSWORD (FOR BOTH) =================
 
 function togglePassword() {
@@ -183,14 +200,23 @@ function logout(){
 // Resume
 function uploadResume(){
 
-  let f = document.getElementById("resume");
+  const file = document.getElementById("resume").files[0];
 
-  if(!f.files[0]){
-    alert("Upload file");
+  if(!file){
+    alert("Upload resume first");
     return;
   }
 
-  alert("Resume Uploaded (AI coming soon)");
+  alert("Resume Uploaded Successfully ✅");
+
+  // Save upload status
+  localStorage.setItem("resume","yes");
+
+  // Go to interview
+  setTimeout(()=>{
+    window.location.href = "interview.html";
+  },1000);
+
 }
 // Smooth page load
 window.addEventListener("load",()=>{
@@ -234,5 +260,254 @@ document.querySelectorAll("a, button").forEach(btn=>{
     }
 
   });
+
+});
+/* =========================
+   INTERVIEW SYSTEM
+========================= */
+
+/* =========================
+   INTERVIEW SYSTEM
+========================= */
+
+// ===============================
+// QUESTIONS
+// ===============================
+
+let questions = [];
+let currentQ = 0;
+let score = 0;
+
+
+// ===============================
+// FETCH QUESTIONS FROM DB
+// ===============================
+
+async function fetchQuestions(){
+
+  const email = localStorage.getItem("user");
+
+  if(!email){
+    alert("Login required");
+    location.href = "login.html";
+    return;
+  }
+
+  try{
+
+    const res = await fetch(
+      API + "/api/get-questions/" + email
+    );
+
+    const data = await res.json();
+
+    if(!res.ok || !data.questions){
+      throw new Error("No questions");
+    }
+
+    questions = data.questions;
+
+    if(questions.length === 0){
+      throw new Error("Empty");
+    }
+
+    loadQuestion();
+
+  }catch(err){
+
+    console.log("DB Error:", err);
+
+    // ✅ FALLBACK QUESTIONS
+    questions = [
+      "Introduce yourself",
+      "Explain your main skills",
+      "Describe one project",
+      "Why should we hire you?",
+      "write a function to reverse a string in javascript",
+      "What are your strengths?",
+
+      "Where do you see yourself in 5 years?"
+    ];
+
+    loadQuestion();
+
+    document.getElementById("status").innerText =
+      "interview started";
+  }
+}
+
+
+// ===============================
+// START INTERVIEW
+// ===============================
+
+function startInterview(){
+
+  if(!document.getElementById("questionBox")) return;
+
+  startCamera();
+
+  document.getElementById("status").innerText =
+    "Interview Started";
+
+  fetchQuestions();
+}
+
+
+// ===============================
+// LOAD QUESTION
+// ===============================
+
+function loadQuestion(){
+
+  document.getElementById("questionBox").innerText =
+    questions[currentQ];
+}
+
+
+// ===============================
+// NEXT QUESTION
+// ===============================
+
+function nextQuestion(){
+
+  const ans =
+    document.getElementById("answerBox").value.trim();
+
+  if(ans.length < 10){
+    alert("Answer should be minimum 10 characters");
+    return;
+  }
+
+  if(ans.length > 40) score += 10;
+  else score += 5;
+
+  document.getElementById("answerBox").value = "";
+
+  currentQ++;
+
+  if(currentQ >= questions.length){
+    finishInterview();
+  }else{
+    loadQuestion();
+  }
+}
+
+
+// ===============================
+// FINISH INTERVIEW
+// ===============================
+
+function finishInterview(){
+
+  document.querySelector(".interview-card").innerHTML = `
+    <h2>Interview Completed ✅</h2>
+
+    <div class="result-box">
+      Your Score: ${score} / 100
+    </div>
+
+    <p>Status:
+      ${score >= 60 ? "Excellent 🎉" : "Needs Practice 💪"}
+    </p>
+
+    <button class="btn" onclick="location.href='dashboard.html'">
+      Go Dashboard
+    </button>
+  `;
+}
+
+
+// ===============================
+// CAMERA
+// ===============================
+
+const video = document.getElementById("camera");
+
+function startCamera(){
+
+  navigator.mediaDevices.getUserMedia({
+    video: true,
+    audio: false
+  })
+  .then(stream => {
+    video.srcObject = stream;
+  })
+  .catch(()=>{
+    alert("Camera permission denied");
+  });
+}
+
+
+// ===============================
+// LOAD AI MODELS
+// ===============================
+
+async function loadAI(){
+
+  await faceapi.nets.tinyFaceDetector.loadFromUri('/models');
+  await faceapi.nets.faceExpressionNet.loadFromUri('/models');
+  await faceapi.nets.faceLandmark68Net.loadFromUri('/models');
+
+  startCamera();
+}
+
+
+// ===============================
+// VOICE RECOGNITION
+// ===============================
+
+let recognition;
+
+function startVoice(){
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    alert("Voice not supported");
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+
+  document.getElementById("status").innerText =
+    "Listening... 🎤";
+
+  recognition.start();
+
+
+  recognition.onresult = (e)=>{
+
+    document.getElementById("answerBox").value =
+      e.results[0][0].transcript;
+
+    document.getElementById("status").innerText =
+      "Voice captured ✅";
+  };
+
+
+  recognition.onerror = ()=>{
+
+    document.getElementById("status").innerText =
+      "Mic error ❌";
+  };
+}
+
+
+// ===============================
+// AUTO START
+// ===============================
+
+window.addEventListener("load", ()=>{
+
+  if(window.location.pathname.includes("interview")){
+    startInterview();
+    loadAI();
+  }
 
 });

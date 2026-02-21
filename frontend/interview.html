@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Interview</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+
+<div class="card interview-card">
+
+  <h2>AI Interview Round 🎯</h2>
+
+  <!-- Camera -->
+  <video id="camera" autoplay muted></video>
+
+  <h3 id="emotion">Emotion: checking</h3>
+  <h3 id="posture">Posture: checking</h3>
+
+  <p id="status">Initializing...</p>
+
+  <!-- Question -->
+  <div class="question-box" id="questionBox">
+    Loading question...
+  </div>
+
+  <!-- Answer Box -->
+  <div class="answer-box">
+
+  <textarea
+    id="answerBox"
+    placeholder="Type or speak..."
+  ></textarea>
+
+  <button class="mic-btn" onclick="startVoice()">
+    🎤
+  </button>
+
+</div>
+ 
+
+  <br><br>
+
+  <!-- Next -->
+  <button class="btn" onclick="nextQuestion()">
+    Next Question
+  </button>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
