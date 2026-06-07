@@ -5,17 +5,33 @@
 </head>
 <body>
 
+<div class="bg-bubbles">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+</div>
+
 <div class="card">
     <h1>Welcome! </h1>
 <P>Upload your resume below to get started with your AI interview coaching experience.
 </P>
 <h2 id="welcome"></h2>
 
-<div class="input-group">
-  <input type="file" id="resume" class="file-input">
+<div class="file-input-wrapper">
+  <p style="margin-bottom: 10px; color: var(--text-main); font-weight: 600;">Upload Resume (PDF Only)</p>
+  <input type="file" id="resumeFile" class="file-input" accept="application/pdf">
+  
+  <p id="pasteToggle" style="margin-top: 15px;">
+    <a href="javascript:void(0)" onclick="showPasteArea()" style="color: var(--secondary); font-size: 14px; text-decoration: none;">Trouble uploading? Paste text instead.</a>
+  </p>
+  
+  <textarea id="resumeText" class="text-input" style="display: none; width: 100%; height: 120px; margin-top: 15px;" placeholder="Paste your resume text here..."></textarea>
 </div>
 
-<button class="btn" onclick="uploadResume()">Upload Resume</button>
+<button class="btn" id="generateBtn" onclick="uploadResume()">Start Interview</button>
+<p id="generateMsg" style="display: none; color: #4ade80; margin-top: 10px;">Uploading & Processing Resume... Please wait.</p>
 
 <br><br>
 

@@ -1,0 +1,33 @@
+[dotenv@17.3.1] injecting env (1) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+Server running on 5000
+MongoDB Connected
+OpenAI Error: TypeError: pdfParse is not a function
+    at /Users/pavankumar/AI-INTERVIEW-BOT/backend/server.js:45:27
+    at Layer.handleRequest (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/layer.js:152:17)
+    at next (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/route.js:157:13)
+    at done (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:59:7)
+    at indicateDone (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:63:68)
+    at Multipart.<anonymous> (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:187:7)
+    at Multipart.emit (node:events:508:20)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+OpenAI Error: TypeError: pdfParse is not a function
+    at /Users/pavankumar/AI-INTERVIEW-BOT/backend/server.js:45:27
+    at Layer.handleRequest (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/layer.js:152:17)
+    at next (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/route.js:157:13)
+    at done (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:59:7)
+    at indicateDone (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:63:68)
+    at Multipart.<anonymous> (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:187:7)
+    at Multipart.emit (node:events:508:20)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+OpenAI Error: TypeError: pdfParse is not a function
+    at /Users/pavankumar/AI-INTERVIEW-BOT/backend/server.js:45:27
+    at Layer.handleRequest (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/layer.js:152:17)
+    at next (/Users/pavankumar/AI-INTERVIEW-BOT/backend/node_modules/router/lib/route.js:157:13)
+    at done (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:59:7)
+    at indicateDone (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:63:68)
+    at Multipart.<anonymous> (/Users/pavankumar/AI-INTERVIEW-BOT/node_modules/multer/lib/make-middleware.js:187:7)
+    at Multipart.emit (node:events:508:20)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
