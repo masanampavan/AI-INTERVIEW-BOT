@@ -1,46 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>AI Interview</title>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=completion-layout-fix-20261223">
 
-  <script src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
 </head>
 <body>
 
-<div class="bg-bubbles">
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-</div>
-
 <div class="card interview-card">
 
-  <h2>🤖 AI Interview Round</h2>
+  <h2>AI Interview Round 🎯</h2>
 
-  <!-- Candidate Info (populated by JS) -->
-  <div id="candidateInfo"></div>
+  <!-- Camera -->
+  <video id="camera" autoplay muted playsinline></video>
 
-  <!-- Prominent Camera -->
-  <div class="camera-container">
-    <video id="camera" autoplay muted></video>
-  </div>
+  <h3 id="emotion" aria-live="polite">Facial cues: loading</h3>
+  <p>Facial feedback is an estimate of visible cues, not a reliable measure of mood.</p>
+  <h3 id="posture" aria-live="polite">Posture: loading</h3>
+  <p id="visionStatus" aria-live="polite">Starting camera and visual feedback...</p>
+  <p>For posture feedback, face the camera and keep your head and shoulders in view.</p>
 
-  <h3 id="emotion">Expression: checking</h3>
-  <h3 id="posture">Posture: checking</h3>
-
-  <p id="status">Initializing...</p>
-
-  <div id="timer" class="timer">Time Left: --:--</div>
-
-  <!-- Question Counter -->
-  <div id="questionCounter" style="font-size:13px; color:#a0aec0; margin-bottom:8px; text-align:center;">
-    Question <span id="qNum">1</span> of <span id="qTotal">10</span>
-    &nbsp;|&nbsp; <span id="qType" style="color:#f6ad55; text-transform:capitalize; font-weight:600;"></span>
-  </div>
+  <p id="status" aria-live="polite">Initializing interview...</p>
+  <p id="questionProgress" aria-live="polite">Preparing question...</p>
 
   <!-- Question -->
   <div class="question-box" id="questionBox">
@@ -48,24 +31,41 @@
   </div>
 
   <!-- Answer Box -->
-  <div class="answer-wrapper">
-    <textarea id="answerBox" placeholder="Type your answer or click 🎤 to speak..."></textarea>
-    <button class="mic-btn-embedded" onclick="startVoice()">
-      🎤
-    </button>
-  </div>
+  <div class="answer-box">
 
-  <br>
+  <textarea
+    id="answerBox"
+    placeholder="Type or speak; live transcription appears here..."
+    aria-describedby="answerFeedback"
+  ></textarea>
 
-  <!-- Next -->
-  <div style="display: flex; gap: 10px; justify-content: center;">
-    <button class="btn" id="nextBtn" onclick="nextQuestion()">Submit & Next ➡️</button>
-    <button class="btn btn-secondary skip-btn" id="skipBtn" onclick="skipQuestion()">Skip</button>
-  </div>
+  <button
+    type="button"
+    class="mic-btn"
+    aria-label="Start voice input"
+    aria-pressed="false"
+    onclick="startVoice()"
+  >🎤</button>
 
 </div>
 
-<script src="js/app.js"></script>
+  <p id="answerFeedback" aria-live="polite"></p>
+  <p id="micStatus" aria-live="polite">Voice input uses your browser's speech recognition and appears here as you speak; your browser may need an internet connection.</p>
+
+  <br><br>
+
+</div>
+
+<div class="interview-actions">
+  <button id="nextQuestionButton" type="button" class="btn" onclick="nextQuestion()">
+    Next Question
+  </button>
+  <button id="skipQuestionButton" type="button" class="btn skip-btn" onclick="skipQuestion()">
+    Skip Question
+  </button>
+</div>
+
+<script charset="utf-8" src="js/app.js?v=completion-layout-fix-20261223"></script>
 
 </body>
 </html>
